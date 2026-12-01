@@ -758,13 +758,16 @@
         <span>ঢাকার বাইরে — ৳200</span>
       </label>
     </div>
-    <p class="note" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55">
-      💡 <b>ছোট্ট নোট:</b> ডেলিভারি চার্জটা (ঢাকায় ১০০ / বাইরে ২০০ টাকা) বেশি মনে হতে পারে — কিন্তু পার্সেলটা রিসিভ করলে এই টাকাটা প্রোডাক্টের দাম থেকে বাদ যাবে, আপনার বাড়তি খরচ হবে না। আর রিসিভ না করলে টাকাটা রিটার্ন খরচ হিসেবে রাখা হবে।
+    <p class="note" id="noteDhaka" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55">
+      💡 <b>ছোট্ট নোট:</b> অর্ডার কনফার্ম করতে অগ্রিম ৳১০০ দিতে হবে। এর মধ্যে ডেলিভারি চার্জ (ঢাকার ভিতরে ৳৮০) বাদ দিয়ে বাকি টাকা প্রোডাক্টের মূল্য থেকে কমিয়ে দেওয়া হবে। অর্থাৎ, পার্সেল রিসিভ করার সময় ইনভয়েসে শুধু বাকি টাকা পরিশোধ করবেন। আর পার্সেল রিসিভ না করলে অগ্রিম টাকা রিটার্ন কুরিয়ার চার্জ হিসেবে কেটে রাখা হবে।
+    </p>
+    <p class="note" id="noteOutside" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55">
+      💡 <b>ছোট্ট নোট:</b> অর্ডার কনফার্ম করতে অগ্রিম ৳২০০ দিতে হবে। এর মধ্যে ডেলিভারি চার্জ (ঢাকার ভিতরে ৳৮০ / বাইরে ৳১৫০) বাদ দিয়ে বাকি টাকা প্রোডাক্টের মূল্য থেকে কমিয়ে দেওয়া হবে। অর্থাৎ, পার্সেল রিসিভ করার সময় ইনভয়েসে শুধু বাকি টাকা পরিশোধ করবেন। আর পার্সেল রিসিভ না করলে অগ্রিম টাকা রিটার্ন কুরিয়ার চার্জ হিসেবে কেটে রাখা হবে।
     </p>
 
     <div class="step-head">
       <span class="step-num">4</span>
-      <h2>Advance Payment — Delivery Charge <span id="payChargeLabel"></span> <span style="color:var(--rose)">*</span></h2>
+      <h2>Advance Payment <span id="payChargeLabel"></span> <span style="color:var(--rose)">*</span></h2>
     </div>
     <div class="radio-row">
       <label class="radio-box">
@@ -921,8 +924,11 @@
       });
       var amt = r.value.indexOf('Outside') === 0 ? '৳200' : '৳100';
       if(summaryCharge) summaryCharge.textContent = amt;
-      var noteCharge = document.getElementById('noteCharge');
-      if(noteCharge) noteCharge.textContent = r.value.indexOf('Outside') === 0 ? '৳২০০' : '৳১০০';
+      var isOut = r.value.indexOf('Outside') === 0;
+      var nd = document.getElementById('noteDhaka');
+      var no = document.getElementById('noteOutside');
+      if(nd) nd.style.display = isOut ? 'none' : 'block';
+      if(no) no.style.display = isOut ? 'block' : 'none';
       if(payChargeLabel) payChargeLabel.textContent = '— ' + amt;
       showError('');
       scheduleSave();
