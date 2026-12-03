@@ -1087,12 +1087,12 @@
     // ID + date row (two columns simulated with anchors)
     body.push({row:[['Order ID',21,'#6b7280',x,'start',false],['Date',21,'#6b7280',rx,'end',false]], gap:28});
     body.push({row:[[d.id,27,'#1f2430',x,'start',true],[d.date,27,'#1f2430',rx,'end',true]], gap:40});
-    BD(10);
+    BD(22);
     B('Customer', {b:true, gap:36});
     B(d.name, {gap:34});
     B('📱 ' + d.phone, {gap:34});
     wrapT('📍 ' + d.address, 40).forEach(function(l){ B(l, {gap:34}); });
-    BD(16);
+    BD(26);
     B('Products', {b:true, gap:36});
     d.prods.forEach(function(pr){ wrapT('• ' + pr, 42).forEach(function(l){ B(l, {gap:34}); }); });
     BD(16);
@@ -1104,9 +1104,9 @@
     body.push({row:[['Product Price',27,'#1f2430',x,'start',true],['Delivery এর সময়',27,'#1f2430',rx,'end',true]], gap:40});
     wrapT('Advance এর বাকি ৳' + d.rest + ' product price থেকে কমিয়ে দেওয়া হবে — invoice এ শুধু বাকি টাকা পরিশোধ করবেন।', 44)
       .forEach(function(l){ B(l, {size:23, color:'#6b7280', gap:31}); });
-    var bodyH = 30; body.forEach(function(it){ bodyH += it.gap; });
+    var bodyH = 30; body.forEach(function(it){ bodyH += Math.round(it.gap * 1.35); });
     var noteLines = wrapT('পার্সেল রিসিভ না করলে অগ্রিম টাকা রিটার্ন কুরিয়ার চার্জ হিসেবে কেটে রাখা হবে।', 46);
-    var H = 150 + bodyH + 26 + noteLines.length * 31 + 26 + 90;
+    var H = 150 + bodyH + 26 + noteLines.length * 42 + 26 + 96;
     var y = 0;
     var s = '';
     s += '<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>';
@@ -1116,7 +1116,7 @@
     s += '<text x="' + x + '" y="100" font-size="22" fill="#ffffff" opacity="0.85">Skincare and Cosmetics · Order Receipt</text>';
     y = 130 + 26;
     body.forEach(function(it){
-      y += it.gap;
+      y += Math.round(it.gap * 1.35);
       if(it.dash){ s += '<line x1="' + x + '" y1="' + (y - 12) + '" x2="' + rx + '" y2="' + (y - 12) + '" stroke="#d1d5db" stroke-width="2" stroke-dasharray="7 6"/>'; }
       else if(it.line){ s += '<line x1="' + x + '" y1="' + (y - 14) + '" x2="' + rx + '" y2="' + (y - 14) + '" stroke="#e5e7eb" stroke-width="2"/>'; }
       else if(it.row){
@@ -1129,11 +1129,11 @@
     });
     y += 22;
     var noteY = y;
-    s += '<rect x="' + x + '" y="' + noteY + '" width="' + (W - 88) + '" height="' + (noteLines.length * 31 + 22) + '" rx="14" fill="#fffbeb" stroke="#fde68a"/>';
+    s += '<rect x="' + x + '" y="' + noteY + '" width="' + (W - 88) + '" height="' + (noteLines.length * 42 + 24) + '" rx="14" fill="#fffbeb" stroke="#fde68a"/>';
     noteLines.forEach(function(l, i){
-      s += '<text x="' + (x + 16) + '" y="' + (noteY + 36 + i * 31) + '" font-size="23" fill="#1f2430">' + escX(l) + '</text>';
+      s += '<text x="' + (x + 16) + '" y="' + (noteY + 46 + i * 42) + '" font-size="23" fill="#1f2430">' + escX(l) + '</text>';
     });
-    y = noteY + noteLines.length * 31 + 22 + 44;
+    y = noteY + noteLines.length * 42 + 24 + 48;
     s += '<text x="' + (W/2) + '" y="' + y + '" font-size="23" fill="#6b7280" text-anchor="middle">ধন্যবাদ! 💗 DOOR BD Skincare and Cosmetics</text>';
     s += '<text x="' + (W/2) + '" y="' + (y + 32) + '" font-size="22" fill="#6b7280" text-anchor="middle">facebook.com/doorbdskincare</text>';
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif">' + s + '</svg>';
